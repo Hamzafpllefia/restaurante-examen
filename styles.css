@@ -1,0 +1,12 @@
+.barra-superior{
+            background-color: #222;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+.barra-superior p{
+    margin-top: 10px;
+    font-size: 18px;
+}
+

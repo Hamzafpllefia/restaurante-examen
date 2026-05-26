@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de menú</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #222;
+        }
+
+        header {
+            background-color: #222;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1.5fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #222;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #444;
+        }
+
+        .barra-superior {
+            grid-column: 1 / -1;
+        }
+
+        .plato img {
+            width: 150px;
+            height: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Generador de menú para restaurante</h1>
+    </header>
+
+    <main>
+
+        <!-- BARRA SUPERIOR -->
+        <section class="barra-superior">
+            <div id="infoDia">
+                Día seleccionado: lunes |
+                Frase del día: todavía no se ha escrito ninguna frase.
+            </div>
+        </section>
+
+        <!-- ZONA IZQUIERDA -->
+        <section>
+            <h2>Controles</h2>
+
+            <!-- Frase del día -->
+            <label for="fraseDia">Frase del día</label>
+            <input type="text" id="fraseDia" placeholder="Escribe la frase del día">
+
+            <!-- Selector de día -->
+            <label for="selectorDia">Día de la semana</label>
+            <select id="selectorDia">
+                <option value="lunes">Lunes</option>
+                <option value="martes">Martes</option>
+                <option value="miercoles">Miércoles</option>
+                <option value="jueves">Jueves</option>
+                <option value="viernes">Viernes</option>
+                <option value="sabado">Sábado</option>
+                <option value="domingo">Domingo</option>
+            </select>
+
+            <!-- Selector de platos -->
+            <label for="selectorPlatos">Selecciona un plato</label>
+            <select id="selectorPlatos"></select>
+
+            <button id="btnAgregar">Añadir plato a la carta</button>
+
+            <button id="btnVaciar">Vaciar carta</button>
+        </section>
+
+        <!-- ZONA CENTRAL -->
+        <section id="seccionCarta">
+            <h2>Carta</h2>
+            <div id="contenedorCarta"></div>
+        </section>
+
+        <!-- ZONA DERECHA -->
+        <section id="seccionMenu">
+            <h2>Menú del día</h2>
+            <div id="contenedorMenu"></div>
+        </section>
+
+    </main>
+
+    <script>
+        let platosDisponibles = [
+            {
+            nombre: "Ensalada César",
+            descripcion: "Ensalada con pollo, lechuga, queso y salsa César",
+            tipo: "primero",
+            precio: 8.50,
+            foto: "https://www.justspices.es/media/recipe/Ensalada-pollo-vinagreta-limon.webp"
+            },
+            {
+            nombre: "Macarrones boloñesa",
+            descripcion: "Pasta con salsa de tomate y carne picada",
+            tipo: "primero",
+            precio: 9.00,
+            foto: "https://imag.bonviveur.com/portada-de-los-macarrones-a-la-bolonesa-con-carne-picada.jpg"
+            },
+            {
+            nombre: "Pollo al horno",
+            descripcion: "Pollo asado con patatas",
+            tipo: "segundo",
+            precio: 11.50,
+            foto: "https://sandersonfarms.com/wp-content/uploads/2017/04/Recipes_Roast_Chicken_with_Garlic_and_Lime_Hero_824x758.jpg"
+            },
+            {
+            nombre: "Merluza a la plancha",
+            descripcion: "Merluza con verduras salteadas",
+            tipo: "segundo",
+            precio: 12.00,
+            foto: "https://imag.bonviveur.com/merluza-a-la-plancha.jpg"
+            }
+];
+
+        let platos = [
+
+        ]
+
+
+let inputfrasedia = document.querySelector("#fraseDia");
+
+let selectorDia = document.querySelector("#selectorDia");
+
+let infoDia = document.querySelector("#infoDia");
+
+inputfrasedia.addEventListener("input", funcionfrasedia);
+
+selectorDia.addEventListener("change", funcionfrasedia);
+
+function funcionfrasedia() {
+
+    let frase = inputfrasedia.value;
+    let dia = selectorDia.value;
+
+    infoDia.innerHTML ="Día seleccionado: " + dia + " | Frase del día: " + frase;
+
+}
+
+let contenedorCarta = document.querySelector("#contenedorCarta");
+
+mostrarCarta();
+
+function mostrarCarta() {
+    let html = "";
+
+    for (let i = 0; i < platosDisponibles.length; i++) {
+        html += `
+            <div class="plato">
+                <img class="plato" src="${platosDisponibles[i].foto}" alt="${platosDisponibles[i].nombre}">
+                <h3>${platosDisponibles[i].nombre}</h3>
+                <p>${platosDisponibles[i].descripcion}</p>
+                <p><strong>${platosDisponibles[i].precio} €</strong></p>
+            </div>
+        `;
+    }
+
+    contenedorCarta.innerHTML = html;
+}
+
+let botonvaciar = document.querySelector("#btnVaciar")
+
+botonvaciar.addEventListener("click", vaciarCarta);
+
+function vaciarCarta() {
+    contenedorCarta.innerHTML = "";
+}
+
+let selectorPlatos = document.querySelector("#selectorPlatos");
+
+function cargarPlatos() {
+    let html = "";
+
+    for (let i = 0; i < platosDisponibles.length; i++) {
+        html += `
+            <option value="${i}">
+                ${platosDisponibles[i].nombre}
+            </option>
+        `;
+    }
+
+    selectorPlatos.innerHTML = html;
+}
+
+cargarPlatos();
+
+let btnAgregar = document.querySelector("#btnAgregar");
+
+btnAgregar.addEventListener("click", agregarPlato);
+
+function agregarPlato() {
+
+}
+
+</script>
+
+</body>
+
+</html>
